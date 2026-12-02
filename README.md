@@ -10,6 +10,38 @@ mixes, edits and underground uploads, and who'd rather press a key than hunt for
 > soundcloud.com website uses, not SoundCloud's official developer API, which goes against SoundCloud's API terms.
 > It can stop working whenever SoundCloud changes their site. Use it with your own account, at your own risk.
 
+## Install (Windows 10 and 11)
+
+No setup or developer tools needed.
+
+1. Go to the [latest release](https://github.com/4messiah/wavedeck/releases/latest) and download
+   **`Wavedeck_x.y.z_x64-setup.exe`** from the *Assets* list.
+2. Double-click it. Wavedeck installs for your Windows account only, so there's no admin prompt. It adds a Start
+   menu entry and opens when it's done.
+3. Click **Sign in with SoundCloud** and sign in on SoundCloud's page with your email and password. That's it.
+
+**"Windows protected your PC"?** The installer isn't code-signed (a signing certificate costs money every year), so
+Windows SmartScreen may warn about it the first few times it's downloaded. Click **More info**, then **Run anyway**.
+Each release lists the installer's SHA-256 checksum. To check that your download matches, run this in PowerShell:
+
+```powershell
+Get-FileHash .\Wavedeck_0.1.0_x64-setup.exe
+```
+
+**WebView2:** Wavedeck draws its window with Microsoft's WebView2, which comes with Windows 10 and 11. On the rare
+PC without it, the installer downloads and installs it for you.
+
+**Uninstall:** go to *Settings › Apps › Installed apps*, find Wavedeck, then click **⋯ › Uninstall**. To also remove
+your saved sign-in and local history, delete `%LOCALAPPDATA%\dev.wavedeck.app` and `%APPDATA%\dev.wavedeck.app`.
+
+**Updating:** download the newer installer and run it. It replaces the old version and keeps your sign-in, history
+and queue.
+
+**Switching accounts:** click *Sign out* at the bottom of the sidebar, then sign in with the other account. Your
+local history and queue stay on this computer.
+
+macOS and Linux builds aren't offered yet. You can build them from source (see below), but they haven't been tested.
+
 ## Who it's for
 
 - **Listeners who keep SoundCloud open all day** and want something lighter and quicker than a browser tab.
@@ -90,7 +122,9 @@ In the command palette, `Enter` plays the result, `Shift+Enter` adds it to the q
 - **Log:** the app keeps a log of what it asked SoundCloud for, visible in the app under *Log* and saved to
   `%APPDATA%\dev.wavedeck.app\wavedeck.log`. It never contains your session or stream addresses.
 
-## Build and run
+## Build from source
+
+Only needed if you want to change the code. To just use Wavedeck, see [Install](#install-windows-10-and-11).
 
 You need:
 
@@ -102,10 +136,12 @@ You need:
 npm install
 npm run icon         # generates the app icons
 npm run tauri dev    # run in development
-npm run tauri build  # build an installer
 ```
 
-The first Rust build takes a few minutes. After that, rebuilds take seconds.
+To build the installer, run `.\scripts\release.ps1`. It writes `Wavedeck_<version>_x64-setup.exe` to
+`src-tauri\target\release\bundle\nsis\` and prints its SHA-256 checksum.
+
+The first Rust build takes a few minutes, and a release build takes longer. After that, rebuilds take seconds.
 
 If you open `http://localhost:1420` in a normal browser while the dev server runs, the interface uses made-up preview
 data. That's useful for working on the interface without touching SoundCloud.

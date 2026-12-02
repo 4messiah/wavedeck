@@ -38,7 +38,20 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": ["nsis"],
+    "publisher": "4messiah",
+    "homepage": "https://github.com/4messiah/wavedeck",
+    "copyright": "Wavedeck contributors. Not affiliated with SoundCloud.",
+    "category": "Music",
+    "shortDescription": "Keyboard-first desktop client for SoundCloud listening",
+    "longDescription": "Wavedeck is a fast, keyboard-first desktop client for listening on SoundCloud: an ad-free feed, your library in the sidebar, and a waveform player with timed comments. Unofficial; not affiliated with SoundCloud.",
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false
+      }
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

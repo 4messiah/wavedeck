@@ -27,7 +27,8 @@ export default function App() {
         setWaitingForLogin(false);
         loadPlaylists();
         await loadLikes(s.user_id);
-        if (!probed && inApp) {
+        // Developer-only endpoint check; installed copies don't spend requests on it.
+        if (!probed && inApp && import.meta.env.DEV) {
           probed = true;
           api.probe(s.user_id, likes()[0]?.id ?? null);
         }
